@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف قرأ ورش</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06251b;--bg2:#0d3d2c;--gold:#e6c36a;--cream:#fbf3dc;color-scheme:dark}
+*{box-sizing:border-box}html{min-height:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,var(--bg2),var(--bg)) fixed;color:var(--cream);font-family:'Cairo',system-ui,sans-serif}
+header{text-align:center;padding:36px 16px 10px}
+header a{color:var(--gold);text-decoration:none;font-family:'Amiri',serif;font-size:clamp(30px,6vw,52px);font-weight:700}
+header p{margin:6px 0 0;opacity:.85}
+.line{width:min(60%,420px);height:3px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+main{max-width:1000px;margin:0 auto;padding:12px 14px 50px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:block;text-decoration:none;color:inherit;border:2px solid var(--gold);border-radius:18px;overflow:hidden;background:#031610;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px #0008}
+.th{aspect-ratio:16/10;background:#f4ecd5 center/contain no-repeat}
+.card h3{font-family:'Amiri',serif;color:var(--gold);font-size:24px;margin:12px 14px 2px}
+.card p{margin:0 14px;opacity:.85;font-size:14px}.card span{display:block;margin:8px 14px 14px;font-size:13px;color:var(--gold)}
+#stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#031610;border:2px solid var(--gold);box-shadow:0 10px 40px #0009}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s}
+#stage img.on{opacity:1;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.05)}}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#0f5238,#041a12);transition:opacity 1s;gap:10px;padding:16px}
+.ov.off{opacity:0;pointer-events:none}
+.star{font-size:clamp(26px,6vw,50px);color:var(--gold);animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.big{font-family:'Amiri',serif;font-size:clamp(46px,12vw,110px);color:var(--gold);margin:0;line-height:1.25;text-shadow:0 0 30px #e6c36a66;animation:rise 2s both}
+.sub{font-size:clamp(14px,3vw,24px);animation:rise 2s .7s both}
+.ln{width:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:grow 2s .5s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes grow{to{width:60%}}
+button{font:inherit;cursor:pointer;border:0}
+.go{margin-top:8px;padding:10px 30px;border-radius:30px;background:var(--gold);color:#2a1d00;font-weight:700;font-size:clamp(15px,3vw,19px)}
+#cap{position:absolute;bottom:0;inset-inline:0;padding:8px 14px;background:linear-gradient(transparent,#000a);font-size:clamp(12px,2.4vw,17px);text-align:center}
+#bar{height:6px;background:#ffffff22;border-radius:6px;overflow:hidden;margin:14px 0}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#ctl button{padding:8px 16px;border-radius:20px;background:#ffffff18;color:var(--cream);border:1px solid #e6c36a66}
+#ctl button.act{background:var(--gold);color:#2a1d00;font-weight:700}
+.back{display:inline-block;margin:0 0 14px;color:var(--gold);text-decoration:none}
+footer{text-align:center;opacity:.6;font-size:13px;padding:20px}
+</style></head><body>
+<header><a href="#" id="hl"></a><div class="line"></div><p id="hs"></p></header>
+<main>
+ <section id="home"><div id="grid"></div></section>
+ <section id="play" hidden>
+  <a class="back" href="#">← كل المقاطع</a>
+  <div id="stage"><img id="a" alt=""><img id="b" alt=""><div id="cap"></div>
+   <div class="ov" id="intro"><div class="star">✦</div><h1 class="big" id="it"></h1><div class="ln"></div><div class="sub" id="is"></div><div class="sub" id="in" style="font-size:clamp(12px,2.4vw,17px);opacity:.8"></div><button class="go" id="start">▶ ابدأ المقطع</button></div>
+   <div class="ov off" id="outro"><div class="star">✦</div><h2 class="big" style="font-size:clamp(32px,8vw,68px)">جزاكم الله خيرًا</h2><div class="sub">تقبّل الله منا ومنكم</div><button class="go" id="again">↻ أعد المقطع</button></div>
+  </div>
+  <div id="bar"><i id="p"></i></div><div id="ctl"></div>
+ </section>
+</main>
+<footer id="ft"></footer>
+<script src="clips.js"></script>
+<script>
+const $=id=>document.getElementById(id), au=new Audio();
+let C,i,cur,ready=false;
+$('hl').textContent=SITE.title;$('hs').textContent=SITE.subtitle;$('ft').textContent='© '+SITE.title;
+function home(){au.pause();document.title=SITE.title;$('play').hidden=true;$('home').hidden=false;
+ $('grid').innerHTML=CLIPS.map(c=>`<a class="card" href="#${c.id}"><div class="th" style="background-image:url('${c.images[0]}')"></div><h3>${c.title}</h3><p>${c.sub||''}</p><span>🎧 ${c.tracks.length} تلاوات</span></a>`).join('')}
+function open(c){C=c;document.title=c.title;$('home').hidden=true;$('play').hidden=false;
+ $('it').textContent=c.title;$('is').textContent=c.sub||'';$('in').textContent=c.note||'';
+ $('intro').classList.remove('off');$('outro').classList.add('off');au.pause();
+ const ctl=$('ctl');ctl.innerHTML='';
+ c.tracks.forEach((t,k)=>{const b=document.createElement('button');b.textContent='🎧 '+t.name;b.onclick=()=>{$('intro').classList.add('off');go(k,true)};t.btn=b;ctl.appendChild(b)});
+ const pp=document.createElement('button');pp.id='pp';pp.textContent='▶ تشغيل';pp.onclick=()=>au.paused?au.play():au.pause();ctl.prepend(pp);
+ cur=$('a');$('a').classList.remove('on');$('b').classList.remove('on');go(0,false)}
+function go(k,play){i=k;const t=C.tracks[k];au.src=t.src;
+ const nx=cur===$('a')?$('b'):$('a');nx.src=C.images[t.img||0];nx.classList.add('on');if(cur!==nx)cur.classList.remove('on');cur=nx;
+ C.tracks.forEach((x,j)=>x.btn.classList.toggle('act',j===k));
+ $('cap').textContent='تلاوة '+t.name;$('outro').classList.add('off');if(play)au.play().catch(()=>{})}
+au.ontimeupdate=()=>{$('p').style.width=(au.currentTime/(au.duration||1)*100)+'%'};
+au.onended=()=>{if(i<C.tracks.length-1)go(i+1,true);else $('outro').classList.remove('off')};
+au.onplay=()=>{const p=$('pp');if(p)p.textContent='⏸ إيقاف'};au.onpause=()=>{const p=$('pp');if(p)p.textContent='▶ تشغيل'};
+$('start').onclick=()=>{$('intro').classList.add('off');go(0,true)};
+$('again').onclick=()=>go(0,true);
+function route(){const c=CLIPS.find(x=>x.id===location.hash.slice(1));c?open(c):home()}
+addEventListener('hashchange',route);route();
+</script></body></html>
