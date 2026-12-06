@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع القرءان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14192b;--lapis:#1b2f5b;--turq:#1f8a8a;--paper:#f7f8f6;--sand:#e4dccb;--mute:#59627a;--serif:"Amiri","Traditional Arabic",serif;--sans:"Tajawal","Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--sand);display:flex;align-items:center;gap:24px;padding:10px 24px}
+.bar b{font-family:var(--serif);font-size:24px;color:var(--lapis);white-space:nowrap}
+.bar nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap}
+.bar nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{color:var(--lapis);border-color:var(--turq)}
+.hero{background:var(--lapis);color:#fff;padding:72px 24px 56px}
+.wrap{max-width:900px;margin:0 auto}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(56px,13vw,132px);line-height:1.1;margin:0}
+.hero p{margin:12px 0 40px;color:#c9d3ea;font-size:20px}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.25)}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.25);text-decoration:none}
+.toc strong{font-family:var(--serif);font-size:30px;font-weight:700}
+.toc span{color:#9fb0d6;font-size:15px}
+.toc a:hover strong{color:#7fd6d0}
+section{padding:64px 24px 24px}
+section>.wrap>h2{font-family:var(--serif);font-size:42px;color:var(--lapis);margin:0 0 4px}
+section>.wrap>p.lead{margin:0 0 28px;color:var(--mute)}
+.tag{display:inline-block;background:var(--sand);color:var(--ink);font-size:13px;padding:0 10px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
+.empty{border:1px dashed var(--mute);padding:28px;color:var(--mute);border-radius:4px}
+.word{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid var(--sand)}
+.word .w{font-family:var(--serif);font-size:48px;color:var(--lapis);line-height:1.5}
+.word audio{margin-top:10px;width:100%}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.imgs img{width:100%;height:auto;display:block;border:1px solid var(--sand);background:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btns button{font:inherit;font-size:17px;padding:8px 20px;border:2px solid var(--lapis);background:#fff;color:var(--lapis);border-radius:99px;cursor:pointer}
+.btns button:hover{border-color:var(--turq)}
+.btns button.active{background:var(--lapis);color:#fff}
+.player video,.player audio{width:100%;max-width:520px;display:block;margin-top:10px}
+.hidden{display:none!important}
+.stage img{max-width:640px}
+.tracks h4{margin:0 0 4px;font-size:16px;color:var(--mute);font-weight:500}
+.tracks audio,.tracks video{width:100%;max-width:520px;display:block}
+.word .body p{margin:0 0 6px}
+.word .where{color:var(--mute);font-size:15px}
+.cine{--g:#e6c36a;--cr:#fbf3dc;margin-top:16px;color:var(--cr)}
+.cine .scene{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#031610;border:2px solid var(--g);box-shadow:0 10px 40px #0009}
+.cine .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s;border:0;max-width:none}
+.cine .scene img.on{opacity:1;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.05)}}
+.cine .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#0f5238,#041a12);transition:opacity 1s;gap:10px;padding:16px}
+.cine .ov.off{opacity:0;pointer-events:none}
+.cine .star{font-size:clamp(26px,6vw,50px);color:var(--g);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cine .big{font-family:var(--serif);font-size:clamp(40px,10vw,96px);color:var(--g);margin:0;line-height:1.25;text-shadow:0 0 30px #e6c36a66;animation:rise 2s both}
+.cine .big.sm{font-size:clamp(30px,7vw,60px)}
+.cine .sub{font-size:clamp(14px,3vw,22px);animation:rise 2s .7s both}
+.cine .note{font-size:clamp(12px,2.4vw,16px);opacity:.8}
+.cine .ln{width:0;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:grow 2s .5s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:60%}}
+.cine .go{font:inherit;font-weight:700;cursor:pointer;border:0;margin-top:8px;padding:10px 30px;border-radius:30px;background:var(--g);color:#2a1d00;font-size:clamp(15px,3vw,19px)}
+.cine .cap{position:absolute;bottom:0;inset-inline:0;padding:8px 14px;background:linear-gradient(transparent,#000a);font-size:clamp(12px,2.4vw,17px);text-align:center}
+.cine .bar{height:6px;background:#0002;border-radius:6px;overflow:hidden;margin:14px 0}
+.cine .bar i{display:block;height:100%;width:0;background:var(--g)}
+.cine .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.cine .ctl button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:20px;background:#06251b;color:var(--cr);border:1px solid var(--g)}
+.cine .ctl button.act{background:var(--g);color:#2a1d00;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--sand);margin-bottom:20px;background:#fff}
+.pair div{padding:22px;font-family:var(--serif);font-size:28px;line-height:1.9}
+.pair div+div{border-inline-start:1px solid var(--sand);background:#f0f6f5}
+.pair p{grid-column:1/-1;margin:0;padding:12px 22px;border-top:1px solid var(--sand);font-family:var(--sans);font-size:16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+figure,.clip{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--sand);background:#fff}
+figcaption,.clip h3{font-weight:700;margin:8px 0 0;font-size:17px}
+.clip h3{margin:0 0 8px}
+.clip audio,.clip video,.clip iframe{width:100%;border:0}
+.clip iframe{aspect-ratio:16/9}
+.list{display:grid;gap:22px}
+footer{margin-top:64px;padding:28px 24px;border-top:1px solid var(--sand);color:var(--mute);text-align:center;font-size:15px}
+@media (max-width:640px){.bar{padding:8px 14px;gap:14px}.word{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.pair div+div{border-inline-start:0;border-top:1px solid var(--sand)}.toc span{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>موقع القرءان</b>
+  <nav aria-label="أقسام الموقع">
+    <a href="#read">كيف تُقرأ هذه الكلمة؟</a>
+    <a href="#similar">متشابهات القرءان</a>
+    <a href="#maps">خرائط ذهنية</a>
+    <a href="#audio">مقاطع صوتية</a>
+    <a href="#video">مقاطع فيديو</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>موقع القرءان</h1>
+    <p>اقرأ الكلمة كما نزلت، وميّز المتشابه، وراجع بالخرائط والمقاطع.</p>
+    <ul class="toc">
+      <li><a href="#read"><strong>كيف تُقرأ هذه الكلمة؟</strong><span>النطق الصحيح مع الأوجه</span></a></li>
+      <li><a href="#similar"><strong>متشابهات القرءان</strong><span>الآيات المتقاربة وما يفرّق بينها</span></a></li>
+      <li><a href="#maps"><strong>خرائط ذهنية</strong><span>ملخصات مصوّرة للسور والموضوعات</span></a></li>
+      <li><a href="#audio"><strong>مقاطع صوتية</strong><span>استمع وردّد</span></a></li>
+      <li><a href="#video"><strong>مقاطع فيديو</strong><span>شروح مرئية</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <section id="read"><div class="wrap"><h2>كيف تُقرأ هذه الكلمة؟</h2><p class="lead">الكلمة وطريقة نطقها، مع الصور والتلاوات.</p><div id="readList"></div></div></section>
+  <section id="similar"><div class="wrap"><h2>متشابهات القرءان</h2><p class="lead">آيتان متقاربتان، والفارق بينهما.</p><div id="similarList"></div></div></section>
+  <section id="maps"><div class="wrap"><h2>خرائط ذهنية</h2><p class="lead">اضغط على أي خريطة لفتحها بحجمها الكامل.</p><div id="mapsList" class="grid"></div></div></section>
+  <section id="audio"><div class="wrap"><h2>مقاطع صوتية</h2><p class="lead">شغّل المقطع واستمع إليه.</p><div id="audioList" class="list"></div></div></section>
+  <section id="video"><div class="wrap"><h2>مقاطع فيديو</h2><p class="lead">شروح مرئية قصيرة.</p><div id="videoList" class="grid"></div></div></section>
+</main>
+<footer>موقع القرءان</footer>
+
+<script>
+/* ===== المحتوى: أضف عنصرًا جديدًا بإضافة سطر داخل القائمة المناسبة ===== */
+const DATA = {
+  // الكلمات: word = الكلمة، where = موضعها، reading = أسطر الشرح، cine = تشغيل سينمائي مع شاشة افتتاح (اختياري)، images = صور، tracks = أزرار التلاوات (video:true للفيديو، img = رقم الصورة التي تظهر مع الزر، يبدأ من 0)
+  words: [
+    {
+      word:"اللَّائِي", where:"الأحزاب والمجادلة والطلاق",
+      cine:{title:"كلمة «اللَّائِي»",sub:"كيف قرأها الإمام ورش؟",note:"في سور الأحزاب والمجادلة والطلاق"},
+      reading:["وصلًا: التسهيل (بين الهمزة والياء) مع المد 6 حركات أو القصر (حركتان).",
+               "وقفًا: التسهيل مع الروم (إما بالمد 6 حركات أو بالقصر حركتان)، أو إبدالها ياءً ساكنة مع الإشباع (6 حركات)."],
+      images:["media/laai/1.jpg","media/laai/2.webp","media/laai/3.webp"],
+      tracks:[{name:"رشيد أفراد",src:"media/laai/rashid.mp3",img:0},{name:"الحصري",src:"media/laai/husary.mp3",img:1},{name:"بلال عيناوي",src:"media/laai/bilal.mp3",img:2}]
+    },
+    {
+      word:"لَا تَأْمَنَّا", where:"سورة يوسف: 11",
+      reading:["أصل الكلمة «لا تأمُنُنا» بنونين، وقد وردت عن ورش فيها طريقتان:",
+               "الاختلاس (الروم): نطق النون الأولى المضمومة بسرعة وبصوت منخفض، دون إتمام الحركة.",
+               "الإشمام مع الإدغام: تسكين النون الأولى المضمومة وإدغامها في الثانية لتصير نونًا واحدة مشددة ذات غنّة، مع ضمّ الشفتين من غير صوت."],
+      images:["media/tamanna/la-tamanna-ahkam.png","media/tamanna/la-tamanna-irab.png"],
+      tracks:[{name:"الشيخ الحصري",src:"media/tamanna/husary.mp4",video:true},{name:"يونس اسويلص (ورش)",src:"media/tamanna/younes.mp3"}]
+    }
+  ],
+  // المتشابهات: a و b الآيتان، diff = الفارق بينهما
+  similar: [
+    {a:"إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ", b:"إِنَّ رَبِّي غَفُورٌ رَّحِيمٌ", diff:"الفارق: «ٱللَّهَ» في الأولى، و«رَبِّي» في الثانية.", sample:true}
+  ],
+  // الخرائط: title = العنوان، img = مسار الصورة، مثل images/maps/map1.jpg
+  maps: [],
+  // الصوتيات: title = العنوان، src = مسار الملف، مثل audio/clip1.mp3
+  audio: [],
+  // الفيديو: title = العنوان، و src = مسار ملف mp4 أو youtube = رمز فيديو يوتيوب
+  video: []
+};
+
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+const fill=(id,items,build)=>{
+  const box=document.getElementById(id);
+  if(!items.length){box.appendChild(el("div","empty","سيُضاف المحتوى هنا قريبًا."));return}
+  items.forEach(i=>box.appendChild(build(i)));
+};
+const tag=()=>el("span","tag","نموذج");
+
+const CINE=[];
+function stopAll(){
+  CINE.forEach(a=>a.pause());
+  document.querySelectorAll("audio,video").forEach(m=>{m.pause();m.currentTime=0;if(m.closest(".player"))m.classList.add("hidden")});
+  document.querySelectorAll(".btns button").forEach(x=>x.classList.remove("active"));
+}
+function makeCine(w){
+  const box=el("div","cine"),au=new Audio(),T=w.tracks,IM=w.images,C=w.cine;
+  au.preload="none";CINE.push(au);
+  box.innerHTML='<div class="scene"><img class="ia" alt=""><img class="ib" alt=""><div class="cap"></div><div class="ov intro"><div class="star">✦</div><h3 class="big it"></h3><div class="ln"></div><div class="sub is"></div><div class="sub note"></div><button type="button" class="go start">▶ ابدأ المقطع</button></div><div class="ov off outro"><div class="star">✦</div><h3 class="big sm">جزاكم الله خيرًا</h3><div class="sub">تقبّل الله منا ومنكم</div><button type="button" class="go again">↻ أعد المقطع</button></div></div><div class="bar"><i></i></div><div class="ctl"></div>';
+  const q=s=>box.querySelector(s),A=q(".ia"),B=q(".ib"),ctl=q(".ctl");
+  q(".it").textContent=C.title||w.word;q(".is").textContent=C.sub||"";q(".note").textContent=C.note||"";
+  let cur=A,i=0;
+  const go=(k,play)=>{
+    i=k;const t=T[k];au.src=t.src;
+    const nx=cur===A?B:A;nx.src=IM[t.img||0];nx.classList.add("on");if(cur!==nx)cur.classList.remove("on");cur=nx;
+    T.forEach(x=>x.btn.classList.toggle("act",x===t));
+    q(".cap").textContent="تلاوة "+t.name;q(".outro").classList.add("off");
+    if(play){stopAll();au.play().catch(()=>{})}
+  };
+  const pp=document.createElement("button");pp.type="button";pp.textContent="▶ تشغيل";
+  pp.onclick=()=>{if(au.paused){stopAll();au.play().catch(()=>{})}else au.pause()};
+  ctl.appendChild(pp);
+  T.forEach((t,k)=>{const b=document.createElement("button");b.type="button";b.textContent="🎧 "+t.name;b.onclick=()=>{q(".intro").classList.add("off");go(k,true)};t.btn=b;ctl.appendChild(b)});
+  au.ontimeupdate=()=>{q(".bar i").style.width=(au.currentTime/(au.duration||1)*100)+"%"};
+  au.onended=()=>{if(i<T.length-1)go(i+1,true);else q(".outro").classList.remove("off")};
+  au.onplay=()=>{pp.textContent="⏸ إيقاف"};au.onpause=()=>{pp.textContent="▶ تشغيل"};
+  q(".start").onclick=()=>{q(".intro").classList.add("off");go(0,true)};
+  q(".again").onclick=()=>go(0,true);
+  go(0,false);
+  return box;
+}
+fill("readList",DATA.words,i=>{
+  const r=el("div","word"),w=el("div","w",i.word),b=el("div","body");
+  if(i.where)b.appendChild(el("p","where",i.where));
+  (i.reading||[]).forEach(t=>b.appendChild(el("p",null,t)));
+  if(i.cine){b.appendChild(makeCine(i));r.append(w,b);return r}
+  const tr=i.tracks||[],imgs=i.images||[],linked=tr.some(k=>k.img!==undefined);
+  let stage=null;
+  const pic=u=>{const a=document.createElement("a"),m=document.createElement("img");a.href=u;a.target="_blank";a.rel="noopener";m.src=u;m.alt=i.word;m.loading="lazy";a.appendChild(m);return a};
+  if(imgs.length){
+    const g=el("div",linked?"imgs stage":"imgs");
+    if(linked){stage=pic(imgs[0]);g.appendChild(stage)}else imgs.forEach(u=>g.appendChild(pic(u)));
+    b.appendChild(g);
+  }
+  if(tr.length){
+    const bar=el("div","btns"),pl=el("div","player");
+    tr.forEach(k=>{
+      const btn=el("button",null,(k.video?"🎥 ":"🔊 ")+k.name);btn.type="button";
+      const m=el(k.video?"video":"audio","hidden");m.controls=true;m.preload="none";if(k.video)m.playsInline=true;m.src=k.src;
+      m.addEventListener("ended",()=>btn.classList.remove("active"));
+      btn.addEventListener("click",()=>{
+        const was=btn.classList.contains("active")&&!m.paused;
+        stopAll();if(was)return;
+        m.classList.remove("hidden");btn.classList.add("active");
+        if(stage&&k.img!==undefined){const im=stage.querySelector("img");im.src=imgs[k.img];stage.href=imgs[k.img]}
+        m.play().catch(()=>{});
+      });
+      bar.appendChild(btn);pl.appendChild(m);
+    });
+    b.append(bar,pl);
+  }
+  r.append(w,b);return r;
+});
+fill("similarList",DATA.similar,i=>{
+  const r=el("div","pair"),p=el("p",null,i.diff);
+  if(i.sample)p.appendChild(tag());
+  r.append(el("div",null,i.a),el("div",null,i.b),p);return r;
+});
+fill("mapsList",DATA.maps,i=>{
+  const f=el("figure"),a=document.createElement("a"),m=document.createElement("img");
+  a.href=i.img;a.target="_blank";a.rel="noopener";m.src=i.img;m.alt=i.title;m.loading="lazy";
+  a.appendChild(m);f.append(a,el("figcaption",null,i.title));return f;
+});
+fill("audioList",DATA.audio,i=>{
+  const c=el("div","clip"),a=el("audio");a.controls=true;a.preload="none";a.src=i.src;
+  c.append(el("h3",null,i.title),a);return c;
+});
+fill("videoList",DATA.video,i=>{
+  const c=el("div","clip");c.appendChild(el("h3",null,i.title));
+  if(i.youtube){const f=el("iframe");f.src="https://www.youtube.com/embed/"+encodeURIComponent(i.youtube);f.title=i.title;f.allowFullscreen=true;f.loading="lazy";c.appendChild(f)}
+  else{const v=el("video");v.controls=true;v.preload="none";v.src=i.src;c.appendChild(v)}
+  return c;
+});
+</script>
+</body>
+</html>
